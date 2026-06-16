@@ -6,7 +6,7 @@ Run from the project root:
     python src/run_pipeline.py
 
 It performs the same work as the cleaning, SQL-setup and visualization
-notebooks in one shot — handy for re-running the whole project after the raw
+notebooks in one shot, handy for re-running the whole project after the raw
 data changes, or in CI.
 """
 from __future__ import annotations
@@ -39,7 +39,7 @@ NAVY, TEAL, RED, GREEN, PURPLE, AMBER = (
     "#1f3a5f", "#2a9d8f", "#c1432f", "#2e7d4f", "#6a4c93", "#e9a23b")
 SEGMENT_ORDER = ["Champions", "Loyal", "New / Promising", "At Risk",
                  "Lost / Hibernating"]
-SOURCE = "Source: UCI Online Retail II  ·  github.com/Hamzas-github"
+SOURCE = "Source: UCI Online Retail II  |  github.com/Hamzas-github"
 
 
 # --------------------------------------------------------------------------- #
@@ -153,16 +153,16 @@ def charts(sales: pd.DataFrame, returns: pd.DataFrame) -> None:
     _setup()
     VIZ.mkdir(exist_ok=True)
 
-    # 01 — Monthly revenue trend
+    # 01. Monthly revenue trend
     monthly = sales.groupby("year_month")["revenue"].sum()
     fig, ax = plt.subplots(figsize=(13, 6))
     ax.plot(monthly.index, monthly.values, color=NAVY, lw=2.2, marker="o", ms=4)
     ax.fill_between(range(len(monthly)), monthly.values, alpha=0.08, color=NAVY)
-    _style(ax, "Monthly Revenue (Dec 2009 – Dec 2011)", "Month", "Revenue")
+    _style(ax, "Monthly Revenue (Dec 2009 to Dec 2011)", "Month", "Revenue")
     _gbp(ax); plt.setp(ax.get_xticklabels(), rotation=60, ha="right", fontsize=8)
     _save(fig, "01_monthly_revenue.png")
 
-    # 02 — Top 15 products by revenue
+    # 02. Top 15 products by revenue
     prod = (sales.groupby("description")["revenue"].sum()
                  .nlargest(15).sort_values())
     fig, ax = plt.subplots(figsize=(11, 8))
@@ -172,7 +172,7 @@ def charts(sales: pd.DataFrame, returns: pd.DataFrame) -> None:
     _style(ax, "Top 15 Products by Revenue", "Total revenue")
     _gbp(ax, "x"); _save(fig, "02_top_products.png")
 
-    # 03 — Revenue by country (excluding the UK, which dwarfs the rest)
+    # 03. Revenue by country (excluding the UK, which dwarfs the rest)
     intl = (sales[sales["country"] != "United Kingdom"]
             .groupby("country")["revenue"].sum().nlargest(12).sort_values())
     fig, ax = plt.subplots(figsize=(11, 7))
@@ -183,7 +183,7 @@ def charts(sales: pd.DataFrame, returns: pd.DataFrame) -> None:
            "Total revenue")
     _gbp(ax, "x"); _save(fig, "03_revenue_by_country.png")
 
-    # 04 — RFM customer segments
+    # 04. RFM customer segments
     rfm = build_rfm(sales)
     seg = rfm["segment"].value_counts().reindex(SEGMENT_ORDER)
     fig, ax = plt.subplots(figsize=(11, 6))
@@ -194,7 +194,7 @@ def charts(sales: pd.DataFrame, returns: pd.DataFrame) -> None:
     plt.setp(ax.get_xticklabels(), rotation=15, ha="right")
     _save(fig, "04_rfm_segments.png")
 
-    # 05 — Revenue contribution by segment
+    # 05. Revenue contribution by segment
     seg_rev = (rfm.groupby("segment")["monetary"].sum()
                   .reindex(SEGMENT_ORDER))
     fig, ax = plt.subplots(figsize=(11, 6))
@@ -206,7 +206,7 @@ def charts(sales: pd.DataFrame, returns: pd.DataFrame) -> None:
     _gbp(ax); plt.setp(ax.get_xticklabels(), rotation=15, ha="right")
     _save(fig, "05_revenue_by_segment.png")
 
-    # 06 — Cohort retention heatmap
+    # 06. Cohort retention heatmap
     cohorts = build_cohorts(sales)
     cohorts = cohorts.iloc[:, :13]  # first year of each cohort's life
     fig, ax = plt.subplots(figsize=(13, 8))
@@ -217,7 +217,7 @@ def charts(sales: pd.DataFrame, returns: pd.DataFrame) -> None:
            "Months since first order", "Acquisition cohort")
     _save(fig, "06_cohort_retention.png")
 
-    # 07 — Orders by weekday and hour (operations heatmap)
+    # 07. Orders by weekday and hour (operations heatmap)
     pivot = (sales.assign(orders=1)
              .pivot_table(index="weekday", columns="hour",
                           values="invoice", aggfunc="nunique", fill_value=0))
@@ -231,7 +231,7 @@ def charts(sales: pd.DataFrame, returns: pd.DataFrame) -> None:
            "Hour of day", "")
     _save(fig, "07_orders_by_time.png")
 
-    # 08 — Monthly return rate
+    # 08. Monthly return rate
     sales_m = sales.groupby("year_month")["revenue"].sum()
     ret_m = returns.groupby("year_month")["revenue"].sum().abs()
     rate = (ret_m / sales_m.reindex(ret_m.index)).dropna() * 100

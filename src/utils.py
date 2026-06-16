@@ -2,7 +2,7 @@
 Shared helpers for the Online Retail II analysis.
 
 The cleaning logic lives here so the notebooks and the headless pipeline
-(`run_pipeline.py`) stay in sync — both import from this module.
+(`run_pipeline.py`) stay in sync, both import from this module.
 """
 from __future__ import annotations
 
@@ -10,7 +10,7 @@ from pathlib import Path
 
 import pandas as pd
 
-# Stock codes in this dataset that are *not* products — postage, manual
+# Stock codes in this dataset that are *not* products, postage, manual
 # adjustments, bank charges, samples, fees, etc. We drop these from sales so
 # revenue reflects actual merchandise.
 NON_PRODUCT_CODES = {
@@ -113,7 +113,7 @@ def build_rfm(sales: pd.DataFrame) -> pd.DataFrame:
     ).reset_index()
     rfm["monetary"] = rfm["monetary"].round(2)
 
-    # Score 1–4 on each axis via quartiles (recency reversed: recent = high).
+    # Score 1 to 4 on each axis via quartiles (recency reversed: recent = high).
     rfm["r_score"] = pd.qcut(rfm["recency"], 4, labels=[4, 3, 2, 1]).astype(int)
     rfm["f_score"] = pd.qcut(rfm["frequency"].rank(method="first"), 4,
                              labels=[1, 2, 3, 4]).astype(int)
@@ -141,7 +141,7 @@ def build_cohorts(sales: pd.DataFrame) -> pd.DataFrame:
     Monthly cohort retention matrix.
 
     Rows = the month a customer first ordered (acquisition cohort).
-    Cols = months since acquisition (0, 1, 2, …).
+    Cols = months since acquisition (0, 1, 2, ...).
     Values = % of the cohort still active that month.
     """
     s = sales.dropna(subset=["customer_id"]).copy()
