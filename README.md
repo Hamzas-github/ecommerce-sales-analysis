@@ -1,9 +1,8 @@
 # E-commerce Sales & Customer Analytics
 
-An end to end data analytics project. it goes from a raw Excel file all the way to
-a cleaned SQLite database, then SQL analysis, then proper Python charts, and finally
-a Power BI dashboard. i built it around the questions a real retail business would
-actually ask.
+An end-to-end analysis of roughly one million online retail sales rows. The project
+moves from raw Excel data to a cleaned SQLite database, SQL analysis, Python
+visualizations, customer segmentation, and a Power BI dashboard.
 
 ![Python](https://img.shields.io/badge/Python-3.13-3776AB?logo=python&logoColor=white)
 ![Pandas](https://img.shields.io/badge/pandas-2.x-150458?logo=pandas&logoColor=white)
@@ -13,23 +12,21 @@ actually ask.
 
 ## Overview
 
-This is a full analytics workflow over two years of real online retail transactions
-(around 1 million sales rows). The idea was to answer the stuff a sales or commercial
-team actually cares about. like where is the revenue coming from, which products and
-markets matter, who are the best customers and do they actually come back.
+The analysis answers practical commercial questions: where revenue comes from, which
+products and markets matter, who the strongest customers are, and whether they return.
 
-The whole thing is reproducible. every output is generated from the raw data, either
-by the notebooks or by one single script.
+Every output can be regenerated from the raw data through the notebooks or a single
+pipeline script.
 
-What i wanted to show with this project:
+The project demonstrates:
 
 - Data cleaning and validation at scale (around 1M rows, Python and pandas)
 - SQL on a SQLite database (aggregation, joins, summary tables)
 - Customer analytics, RFM segmentation and cohort retention
 - Time series and seasonality analysis
-- Good looking charts (Matplotlib and Seaborn)
+- Clear visualizations with Matplotlib and Seaborn
 - Business intelligence dashboard in Power BI
-- Turning data into actual recommendations a business can use
+- Turning analysis into practical business recommendations
 
 ## Dataset
 
@@ -38,8 +35,8 @@ What i wanted to show with this project:
 - Scale: 1,003,214 clean sales rows, 39,516 orders, 5,852 customers, 4,707 products, 43 countries
 - Each row is one product on one invoice (a line item)
 
-The raw Excel file (44 MB) and the rebuilt SQLite db (around 200 MB) are not committed,
-have a look at [`data/README.md`](data/README.md) for how to download or regenerate them.
+The raw Excel file (44 MB) and rebuilt SQLite database (around 200 MB) are not committed.
+See [`data/README.md`](data/README.md) for download and regeneration instructions.
 The cleaned dataset (`online_retail_cleaned.csv.gz`) is committed so the analysis still
 runs.
 
@@ -70,20 +67,19 @@ ecommerce-sales-analysis/
 
 ## Key findings
 
-1. Revenue is very seasonal. sales build up through autumn and peak in November both
-   years (1.45M in Nov 2011), which is the run up to christmas. so this matters a lot
-   for inventory and marketing planning.
-2. A small group of customers basically runs the business. the Champions segment is only
-   35% of customers but they bring in 13.1M which is 67% of all the revenue. classic
-   retail concentration but nice to actually see it in numbers.
-3. Customers do come back. 72% of identified customers ordered more than once, but month
-   to month cohort retention settles around 20%. so the real opportunity is turning one
-   time buyers into repeat buyers.
-4. The business is UK first but exports still matter. the UK is 85.5% of revenue, and the
+1. Revenue is highly seasonal. Sales build through autumn and peak in November in both
+   years, reaching 1.45M in November 2011. This has direct implications for inventory
+   and marketing planning.
+2. Revenue is concentrated among a small group of customers. The Champions segment
+   represents 35% of customers but contributes 13.1M, or 67% of total revenue.
+3. Customers do return. Of identified customers, 72% ordered more than once, while
+   month-to-month cohort retention settles near 20%. The clearest opportunity is
+   converting more first-time buyers into repeat customers.
+4. The business is UK-led, but exports still matter. The UK contributes 85.5% of revenue, and the
    strongest export markets are EIRE, the Netherlands, Germany and France.
-5. Revenue is concentrated in a few products. gift and homeware lines like the Regency
-   Cakestand 3 Tier (331k), White Hanging Heart T-Light Holder, Jumbo Bags are right at
-   the top.
+5. Revenue is concentrated in a few products. Gift and homeware lines such as the
+   Regency Cakestand 3 Tier (331k), White Hanging Heart T-Light Holder, and Jumbo Bags
+   rank near the top.
 
 Full writeup with every chart is in [ANALYSIS.md](ANALYSIS.md).
 
